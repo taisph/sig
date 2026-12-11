@@ -6,7 +6,8 @@
   "prerelease": false,
   "separate-pull-requests": true,
   "skip-github-release": false,
-  "bootstrap-sha": "e6154cf3d311053a6537f9d2de93444f3f554275",
+  "include-component-in-tag": false,
+  "bootstrap-sha": "0dc22ddeecdf44edb0790b9f0633a9645fc2aba1",
   "packages": {
     ".": {
       "changelog-path": "CHANGELOG.md",
