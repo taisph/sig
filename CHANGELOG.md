@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0](https://github.com/taisph/sig/compare/v1.1.0...v2.0.0) (2026-12-11)
+
+
+### Miscellaneous Chores
+
+* bump version ([0f8bb29](https://github.com/taisph/sig/commit/0f8bb29d5b91c6145bdf9eacb8747e40676db925))
+
 ## [2.0.0](https://github.com/taisph/sig/compare/sig-v1.0.1...sig-v2.0.0) (2026-12-11)
 
 
