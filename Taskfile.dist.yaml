@@ -1,0 +1,33 @@
+version: '3'
+
+tasks:
+  default:
+    desc: Build binaries for local development
+    cmds:
+      - task: build
+
+  build:
+    desc: Build snapshot binaries with GoReleaser
+    cmds:
+      - goreleaser build --snapshot --clean
+
+  snapshot:
+    desc: Build snapshot release artifacts and container images with GoReleaser
+    cmds:
+      - goreleaser release --snapshot --clean
+
+  check:
+    desc: Validate GoReleaser configuration
+    cmds:
+      - goreleaser check
+
+  test:
+    desc: Run go vet and unit tests with race detector
+    cmds:
+      - go vet ./...
+      - go test -race -v ./...
+
+  clean:
+    desc: Remove GoReleaser build artifacts
+    cmds:
+      - rm -rf dist
