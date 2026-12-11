@@ -4,6 +4,42 @@ Minimal PID 1 signal forwarder and zombie reaper for container workloads.
 
 `sig` starts a child process, forwards received OS signals to it, reaps orphaned zombie processes (`SIGCHLD`), and exits with the child's exit code (`128 + signal` when terminated by a signal).
 
+## Installation
+
+### Container Image (`Dockerfile`)
+
+`ghcr.io/taisph/sig` is a minimal multi-architecture (`linux/amd64`, `linux/arm64`) `scratch` container image containing the static binary at `/sig`.
+
+Copy the binary into your application image with a multi-stage `COPY --from`:
+
+```dockerfile
+COPY --from=ghcr.io/taisph/sig:1 /sig /usr/local/bin/sig
+ENTRYPOINT ["/usr/local/bin/sig", "--"]
+CMD ["your-app"]
+```
+
+Alternatively, install it using a BuildKit bind mount during a `RUN` step:
+
+```dockerfile
+RUN --mount=from=ghcr.io/taisph/sig:1,source=/sig,target=/tmp/sig \
+    install -m 0755 /tmp/sig /usr/local/bin/sig
+ENTRYPOINT ["/usr/local/bin/sig", "--"]
+CMD ["your-app"]
+```
+
+Images are published with semver tags (`1.2.3`, `1.2`, `1`, and `latest`; prereleases receive only the exact version tag). Pin by digest (`ghcr.io/taisph/sig:1@sha256:...`) for reproducible production builds.
+
+### Prebuilt Binaries
+
+Static binaries for `linux/amd64` and `linux/arm64` are published on [GitHub Releases](https://github.com/taisph/sig/releases):
+
+```sh
+curl -fsSLO https://github.com/taisph/sig/releases/latest/download/sig_linux_amd64 && \
+curl -fsSLO https://github.com/taisph/sig/releases/latest/download/checksums.txt && \
+grep '  sig_linux_amd64$' checksums.txt | sha256sum -c - && \
+install -m 0755 sig_linux_amd64 /usr/local/bin/sig
+```
+
 ## Usage
 
 ```sh
