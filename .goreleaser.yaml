@@ -31,8 +31,12 @@ changelog:
   disable: true
 
 release:
-  mode: keep-existing
+  mode: append
   replace_existing_artifacts: true
+  footer: |
+    ### Container Images
+
+    * `ghcr.io/taisph/sig:{{ .Version }}`{{ if not .Prerelease }} (`{{ .Major }}.{{ .Minor }}`, `{{ .Major }}`, `latest`){{ end }}
 
 dockers_v2:
   - id: sig
